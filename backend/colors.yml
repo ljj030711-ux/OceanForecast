@@ -1,0 +1,75 @@
+# docs/predict.yml
+---
+tags:
+  - Realtime Forecast
+summary: 模型预测接口
+description: |
+  根据指定模型ID和输入数据进行短期海洋预报预测。
+  - 必须传入 model_id 和 input_data
+  - 支持 JSON 请求
+consumes:
+  - application/json
+produces:
+  - application/json
+parameters:
+
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - model_id
+        - input_data
+      properties:
+        model_id:
+          type: integer
+          description: 模型ID
+          example: 1
+        input_data:
+          type: array
+          description: 输入数据数组
+          items:
+            type: number
+          example: [0.5, 1.2, 0.8]
+responses:
+  200:
+    description: 预测结果成功返回
+    schema:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 状态码，0表示成功
+          example: 0
+        msg:
+          type: string
+          description: 提示信息
+          example: success
+        data:
+          type: object
+          description: 预测结果数据
+          example:
+            prediction: [0.6, 1.3, 0.9]
+  400:
+    description: 参数错误
+    schema:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 400
+        msg:
+          type: string
+          example: 参数缺失或格式错误
+  401:
+    description: 未授权
+    schema:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 401
+        msg:
+          type: string
+          example: 未登录或Token无效

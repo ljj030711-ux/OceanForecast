@@ -1,0 +1,26 @@
+# Python virtual environment
+venv/
+.venv/  # 另一个常见的虚拟环境命名
+
+# Python bytecode files
+__pycache__/
+*.pyc
+
+# IDE specific files (e.g., PyCharm)
+.idea/
+*.iml
+
+# Celery Beat schedule files
+celerybeat-schedule.bak
+celerybeat-schedule.dat
+celerybeat-schedule.dir
+
+# Log files
+*.log
+
+# Local database files (e.g., SQLite)
+*.db
+
+# Operating System files
+    .DS_Store # macOS specific
+Thumbs.db # Windows specific
